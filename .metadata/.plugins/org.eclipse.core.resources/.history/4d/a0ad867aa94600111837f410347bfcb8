@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PropertyService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">propertyservice</a> &gt; <a href="index.source.html" class="el_package">com.propertyservice.service</a> &gt; <span class="el_source">PropertyService.java</span></div><h1>PropertyService.java</h1><pre class="source lang-java linenums">package com.propertyservice.service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import com.propertyservice.controller.PropertyController;
+import com.propertyservice.dto.APIResponse;
+import com.propertyservice.dto.EmailRequest;
+import com.propertyservice.dto.PropertyDto;
+import com.propertyservice.dto.RoomsDto;
+import com.propertyservice.entity.Area;
+import com.propertyservice.entity.City;
+import com.propertyservice.entity.Property;
+import com.propertyservice.entity.PropertyPhotos;
+import com.propertyservice.entity.RoomAvailability;
+import com.propertyservice.entity.Rooms;
+import com.propertyservice.entity.State;
+import com.propertyservice.repository.AreaRepository;
+import com.propertyservice.repository.CityRepository;
+import com.propertyservice.repository.PropertyPhotosRepository;
+import com.propertyservice.repository.PropertyRepository;
+import com.propertyservice.repository.RoomAvailabilityRepository;
+import com.propertyservice.repository.RoomRepository;
+import com.propertyservice.repository.StateRepository;
+
+import ch.qos.logback.core.joran.util.beans.BeanUtil;
+
+
+@Service
+<span class="fc" id="L37">public class PropertyService {</span>
+
+	@Autowired
+	private PropertyRepository propertyRepository;
+	@Autowired
+	private AreaRepository areaRepository;
+	@Autowired
+	private CityRepository cityRepository;
+	@Autowired
+	private StateRepository stateRepository;
+	@Autowired
+	private RoomRepository roomRepository;
+	@Autowired
+	private PropertyPhotosRepository photorepository;
+//	@Autowired
+//	private EmailProducer emailProducer;
+	@Autowired
+	private RoomAvailabilityRepository availabilityRepository;
+	
+	@Autowired
+	private EmailProducer emailProducer;
+	
+	
+	@Autowired
+	private S3Service s3Service;
+
+	public PropertyDto addProperty(PropertyDto dto, MultipartFile[] files) {
+<span class="nc" id="L64">	    Area area = areaRepository.findByName(dto.getArea());</span>
+<span class="nc" id="L65">	    City city = cityRepository.findByName(dto.getCity());</span>
+<span class="nc" id="L66">	    State state = stateRepository.findByName(dto.getState());</span>
+
+<span class="nc" id="L68">	    Property property = new Property();</span>
+<span class="nc" id="L69">	    property.setName(dto.getName());</span>
+<span class="nc" id="L70">	    property.setNumberOfBathrooms(dto.getNumberOfBathrooms());</span>
+<span class="nc" id="L71">	    property.setNumberOfBeds(dto.getNumberOfBeds());</span>
+<span class="nc" id="L72">	    property.setNumberOfRooms(dto.getNumberOfRooms());</span>
+<span class="nc" id="L73">	    property.setNumberOfGuestAllowed(dto.getNumberOfGuestAllowed());</span>
+<span class="nc" id="L74">	    property.setArea(area);</span>
+<span class="nc" id="L75">	    property.setCity(city);</span>
+<span class="nc" id="L76">	    property.setState(state);</span>
+
+<span class="nc" id="L78">	    Property savedProperty = propertyRepository.save(property);</span>
+
+	    // Save rooms
+<span class="nc bnc" id="L81" title="All 2 branches missed.">	    for (RoomsDto roomsDto : dto.getRooms()) {</span>
+<span class="nc" id="L82">	        Rooms rooms = new Rooms();</span>
+<span class="nc" id="L83">	        rooms.setProperty(savedProperty);</span>
+<span class="nc" id="L84">	        rooms.setRoomType(roomsDto.getRoomType());</span>
+<span class="nc" id="L85">	        rooms.setBasePrice(roomsDto.getBasePrice());</span>
+<span class="nc" id="L86">	        roomRepository.save(rooms);</span>
+	    }
+
+	    // Upload files to S3
+<span class="nc" id="L90">	    List&lt;String&gt; fileUrls = s3Service.uploadFiles(files);</span>
+	    
+<span class="nc bnc" id="L92" title="All 2 branches missed.">	    for(String url:fileUrls) {</span>
+<span class="nc" id="L93">	    	PropertyPhotos photo = new PropertyPhotos();</span>
+<span class="nc" id="L94">	    	photo.setUrl(url);</span>
+<span class="nc" id="L95">	    	photo.setProperty(savedProperty);</span>
+<span class="nc" id="L96">	    	photorepository.save(photo);</span>
+	    }
+<span class="nc" id="L98">	    EmailRequest emailRequest = new EmailRequest(&quot;er.mrutyunjaybehera@gmail.com&quot;,&quot;Property Registration Confirmation&quot;,&quot;Hi, Your Propery has been registered with us&quot;);</span>
+<span class="nc" id="L99">	    emailProducer.sendEmail(emailRequest);</span>
+	    
+<span class="nc" id="L101">	    dto.setImageUrls(fileUrls);</span>
+	   
+
+<span class="nc" id="L104">	    return dto;</span>
+	}
+
+	public APIResponse searchProperty(String name, LocalDate date) {
+		
+<span class="nc" id="L109">		  System.out.println(&quot;Search Name: &quot; + name);</span>
+<span class="nc" id="L110">	        System.out.println(&quot;Search Date: &quot; + date);</span>
+<span class="nc" id="L111">		List&lt;Property&gt; properties = propertyRepository.searchProperty(name,date);</span>
+<span class="nc" id="L112">		System.out.println(properties);</span>
+<span class="nc" id="L113">		APIResponse&lt;List&lt;Property&gt;&gt; response = new APIResponse&lt;&gt;();</span>
+		
+<span class="nc" id="L115">		response.setMessage(&quot;Search result&quot;);</span>
+<span class="nc" id="L116">		response.setStatus(200);</span>
+<span class="nc" id="L117">		response.setData(properties);</span>
+		
+<span class="nc" id="L119">		return response;</span>
+	}
+	
+	public APIResponse&lt;PropertyDto&gt; findPropertyById(long id){
+
+<span class="nc" id="L124">		APIResponse&lt;PropertyDto&gt; response = new APIResponse&lt;&gt;();</span>
+<span class="nc" id="L125">		PropertyDto dto  = new PropertyDto();</span>
+<span class="nc" id="L126">		Optional&lt;Property&gt; opProp = propertyRepository.findById(id);</span>
+<span class="nc" id="L127">		System.out.println(opProp);</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">		if(opProp.isPresent()) {</span>
+<span class="nc" id="L129">			Property property = opProp.get();</span>
+<span class="nc" id="L130">			dto.setArea(property.getArea().getName());</span>
+<span class="nc" id="L131">			dto.setCity(property.getCity().getName());</span>
+<span class="nc" id="L132">			dto.setState(property.getState().getName());</span>
+<span class="nc" id="L133">			List&lt;Rooms&gt; rooms = property.getRooms();</span>
+<span class="nc" id="L134">			List&lt;RoomsDto&gt; roomsDto = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L135" title="All 2 branches missed.">			for(Rooms room:rooms) {</span>
+<span class="nc" id="L136">				RoomsDto roomDto = new RoomsDto();</span>
+<span class="nc" id="L137">				BeanUtils.copyProperties(room, roomDto);</span>
+<span class="nc" id="L138">				roomsDto.add(roomDto);</span>
+			}
+<span class="nc" id="L140">			dto.setRooms(roomsDto);</span>
+<span class="nc" id="L141">			BeanUtils.copyProperties(property, dto);</span>
+<span class="nc" id="L142">			response.setMessage(&quot;Matching Record&quot;);</span>
+<span class="nc" id="L143">			response.setStatus(200);</span>
+<span class="nc" id="L144">			response.setData(dto);</span>
+		}
+		
+<span class="nc" id="L147">		return response;</span>
+	}
+
+	public List&lt;RoomAvailability&gt; getTotalRoomsAvailable(long id) {
+<span class="nc" id="L151">		return availabilityRepository.findByRoomId(id);</span>
+		
+	}
+	
+	public Rooms getRoomById(long id) {
+<span class="nc" id="L156">		return roomRepository.findById(id).get();</span>
+	}
+
+	public void updateAvailabilityCount(long roomId, LocalDate date) {
+
+<span class="nc" id="L161">			 RoomAvailability ra = availabilityRepository.findByRoomIdAndAvailableDate(roomId,date);</span>
+<span class="nc" id="L162">			 System.out.println(ra);</span>
+			 
+<span class="nc" id="L164">			 ra.setAvailableCount(ra.getAvailableCount()-1);</span>
+<span class="nc" id="L165">			 availabilityRepository.save(ra);</span>
+		
+		
+<span class="nc" id="L168">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

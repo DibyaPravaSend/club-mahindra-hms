@@ -1,0 +1,5 @@
+package com.paymentservice.dto;
+
+public class StripeResponse {
+
+}

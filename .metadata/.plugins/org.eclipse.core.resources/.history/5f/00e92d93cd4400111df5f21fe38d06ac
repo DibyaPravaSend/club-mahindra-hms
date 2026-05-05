@@ -1,0 +1,8 @@
+package com.bookingservice.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+
+@FeignClient(name = "PAYMENTSERVICE") 
+public class PaymentClient {
+
+}

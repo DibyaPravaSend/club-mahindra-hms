@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Property.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">propertyservice</a> &gt; <a href="index.source.html" class="el_package">com.propertyservice.entity</a> &gt; <span class="el_source">Property.java</span></div><h1>Property.java</h1><pre class="source lang-java linenums">package com.propertyservice.entity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name=&quot;property&quot;)
+<span class="fc" id="L21">public class Property {</span>
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private long id;
+	private String name;
+	
+	@Column(name=&quot;number_of_beds&quot;)
+	private int numberOfBeds;
+	
+	@Column(name=&quot;number_of_rooms&quot;)
+	private int numberOfRooms;
+	
+	@Column(name=&quot;number_of_bathrooms&quot;)
+	private int numberOfBathrooms;
+	
+	@Column(name=&quot;number_of_guests_allowed&quot;)
+	private int numberOfGuestAllowed;
+	
+	@ManyToOne
+	@JoinColumn(name = &quot;city_id&quot;)
+	private City city;
+	
+	@ManyToOne
+	@JoinColumn(name = &quot;area_id&quot;)
+	private Area area;
+	
+	@ManyToOne
+	@JoinColumn(name = &quot;state_id&quot;)
+	private State state;
+	
+	@OneToMany(mappedBy = &quot;property&quot;, cascade = CascadeType.ALL, orphanRemoval = true)
+	@JsonManagedReference
+<span class="fc" id="L54">    private List&lt;Rooms&gt; rooms = new ArrayList&lt;&gt;();</span>
+	
+	public List&lt;Rooms&gt; getRooms() {
+<span class="nc" id="L57">		return rooms;</span>
+	}
+	public void setRooms(List&lt;Rooms&gt; rooms) {
+<span class="nc" id="L60">		this.rooms = rooms;</span>
+<span class="nc" id="L61">	}</span>
+	public City getCity() {
+<span class="nc" id="L63">		return city;</span>
+	}
+	public void setCity(City city) {
+<span class="nc" id="L66">		this.city = city;</span>
+<span class="nc" id="L67">	}</span>
+	public Area getArea() {
+<span class="nc" id="L69">		return area;</span>
+	}
+	public void setArea(Area area) {
+<span class="nc" id="L72">		this.area = area;</span>
+<span class="nc" id="L73">	}</span>
+	public State getState() {
+<span class="nc" id="L75">		return state;</span>
+	}
+	public void setState(State state) {
+<span class="nc" id="L78">		this.state = state;</span>
+<span class="nc" id="L79">	}</span>
+	public long getId() {
+<span class="nc" id="L81">		return id;</span>
+	}
+	public void setId(long id) {
+<span class="nc" id="L84">		this.id = id;</span>
+<span class="nc" id="L85">	}</span>
+	public String getName() {
+<span class="nc" id="L87">		return name;</span>
+	}
+	public void setName(String name) {
+<span class="nc" id="L90">		this.name = name;</span>
+<span class="nc" id="L91">	}</span>
+	public int getNumberOfBeds() {
+<span class="nc" id="L93">		return numberOfBeds;</span>
+	}
+	public void setNumberOfBeds(int numberOfBeds) {
+<span class="nc" id="L96">		this.numberOfBeds = numberOfBeds;</span>
+<span class="nc" id="L97">	}</span>
+	public int getNumberOfRooms() {
+<span class="nc" id="L99">		return numberOfRooms;</span>
+	}
+	public void setNumberOfRooms(int numberOfRooms) {
+<span class="nc" id="L102">		this.numberOfRooms = numberOfRooms;</span>
+<span class="nc" id="L103">	}</span>
+	public int getNumberOfBathrooms() {
+<span class="nc" id="L105">		return numberOfBathrooms;</span>
+	}
+	public void setNumberOfBathrooms(int numberOfBathrooms) {
+<span class="nc" id="L108">		this.numberOfBathrooms = numberOfBathrooms;</span>
+<span class="nc" id="L109">	}</span>
+	public int getNumberOfGuestAllowed() {
+<span class="nc" id="L111">		return numberOfGuestAllowed;</span>
+	}
+	public void setNumberOfGuestAllowed(int numberOfGuestAllowed) {
+<span class="nc" id="L114">		this.numberOfGuestAllowed = numberOfGuestAllowed;</span>
+<span class="nc" id="L115">	}</span>
+	
+	
+	
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

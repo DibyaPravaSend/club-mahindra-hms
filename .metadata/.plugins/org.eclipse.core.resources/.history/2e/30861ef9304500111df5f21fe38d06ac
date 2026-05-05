@@ -1,0 +1,5 @@
+package com.paymentservice.client;
+
+public class BookingClient {
+
+}

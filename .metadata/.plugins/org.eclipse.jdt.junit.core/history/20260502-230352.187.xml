@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="PropertyserviceApplicationTests" project="propertyservice" tests="1" started="1" failures="0" errors="0" ignored="0">
+  <testsuite name="com.propertyservice.PropertyserviceApplicationTests" time="1.102" displayname="PropertyserviceApplicationTests" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.PropertyserviceApplicationTests]">
+    <testcase name="contextLoads" classname="com.propertyservice.PropertyserviceApplicationTests" time="1.102" displayname="contextLoads()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.PropertyserviceApplicationTests]/[method:contextLoads()]"/>
+  </testsuite>
+</testrun>

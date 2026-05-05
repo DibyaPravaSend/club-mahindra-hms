@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="PropertyControllerTest" project="propertyservice" tests="1" started="1" failures="1" errors="0" ignored="0">
+  <testsuite name="com.propertyservice.controller.PropertyControllerTest" time="0.427" displayname="PropertyControllerTest" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]">
+    <testcase name="testSearchProperty_success" classname="com.propertyservice.controller.PropertyControllerTest" time="0.427" displayname="testSearchProperty_success()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testSearchProperty_success()]">
+      <failure>java.lang.AssertionError: Status expected:&lt;200&gt; but was:&lt;404&gt;&#13;
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)&#13;
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)&#13;
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)&#13;
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)&#13;
+	at com.propertyservice.controller.PropertyControllerTest.testSearchProperty_success(PropertyControllerTest.java:43)&#13;
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)&#13;
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)&#13;
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)&#13;
+&#13;
+</failure>
+    </testcase>
+  </testsuite>
+</testrun>

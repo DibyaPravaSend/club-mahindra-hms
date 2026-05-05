@@ -1,0 +1,5 @@
+package com.notificationservice.consumer;
+
+public class EmailConsumer {
+
+}

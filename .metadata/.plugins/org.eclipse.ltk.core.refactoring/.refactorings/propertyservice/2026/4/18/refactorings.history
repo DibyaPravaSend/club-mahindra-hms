@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move package &apos;com.propertyservice.repository&apos; to &apos;propertyservice/src/main/resources&apos;&#x0D;&#x0A;- Original project: &apos;propertyservice&apos;&#x0D;&#x0A;- Destination element: &apos;propertyservice/src/main/resources&apos;&#x0D;&#x0A;- Original element: &apos;propertyservice/src/main/java/com.propertyservice.repository&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move package" destination="/src\/main\/resources=/maven.pomderived=/true=/=/optional=/true=/" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.propertyservice.repository" flags="589830" fragments="1" id="org.eclipse.jdt.ui.move" policy="org.eclipse.jdt.ui.movePackages" stamp="1777186460377" version="1.0"/>
+</session>

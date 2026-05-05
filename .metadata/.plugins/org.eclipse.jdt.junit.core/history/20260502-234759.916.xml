@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="PropertyControllerTest" project="propertyservice" tests="1" started="1" failures="0" errors="0" ignored="0">
+  <testsuite name="com.propertyservice.controller.PropertyControllerTest" time="0.794" displayname="PropertyControllerTest" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]">
+    <testcase name="testSearchProperty_success" classname="com.propertyservice.controller.PropertyControllerTest" time="0.794" displayname="testSearchProperty_success()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testSearchProperty_success()]"/>
+  </testsuite>
+</testrun>

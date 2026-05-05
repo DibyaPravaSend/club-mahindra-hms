@@ -1,0 +1,9 @@
+package com.bookingservice.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.ResponseEntity;
+
+@FeignClient(name = "PAYMENTSERVICE") 
+public interface PaymentClient {
+	public ResponseEntity<StripeResponse> checkoutProducts(@RequestBody ProductRequest productRequest);
+}

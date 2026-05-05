@@ -1,0 +1,5 @@
+package com.propertyservice.config;
+
+public class S3 {
+
+}

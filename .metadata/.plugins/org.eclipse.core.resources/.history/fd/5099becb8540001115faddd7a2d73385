@@ -1,0 +1,15 @@
+spring.application.name=propertyservice
+
+server.port=9091
+
+spring.datasource.url=jdbc:mysql://localhost:3306/propertydb
+spring.datasource.username=root
+spring.datasource.password=test
+spring.jpa.hibernate.ddl-auto=update
+
+aws.s3.bucket-name=hms-bucket-test
+aws.s3.region.static=ap-south-1
+aws.s3.credential.access-key= AKIAVO7NRRFDK7GZJQRV
+aws.s3.credential.secret-key= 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
+
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>.BndtoolsJAREditorTempFiles</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+	</buildSpec>
+	<natures>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>temp/10000002/microservices-1-0.0.1-SNAPSHOT.jar</name>
+			<type>2</type>
+			<locationURI>jarf:///file:/D:/spring_security/microservices-1/target/microservices-1-0.0.1-SNAPSHOT.jar!/</locationURI>
+		</link>
+	</linkedResources>
+</projectDescription>

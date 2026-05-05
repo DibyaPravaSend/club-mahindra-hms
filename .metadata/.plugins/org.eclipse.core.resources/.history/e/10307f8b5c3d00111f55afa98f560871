@@ -1,0 +1,24 @@
+server:
+  port: 5555
+  
+spring:
+  application:
+    name: API-Gateway-1
+
+  cloud:
+    gateway:
+      routes:
+        - id: authservice-api
+          uri: lb://AUTHSERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - RewritePath=/auth/(?<segment>.*), /${segment}
+        
+        - id: microservice-api-3
+          uri: lb://MICROSERVICES-3
+          predicates:
+            - Path=/micro3/**
+          filters:
+            - RewritePath=/micro3/(?<segment>.*), /${segment}
+

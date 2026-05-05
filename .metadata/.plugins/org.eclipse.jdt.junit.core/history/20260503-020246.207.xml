@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="PropertyControllerTest" project="propertyservice" tests="5" started="5" failures="0" errors="0" ignored="0">
+  <testsuite name="com.propertyservice.controller.PropertyControllerTest" time="0.84" displayname="PropertyControllerTest" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]">
+    <testcase name="testSearchProperty_success" classname="com.propertyservice.controller.PropertyControllerTest" time="0.686" displayname="testSearchProperty_success()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testSearchProperty_success()]"/>
+    <testcase name="testUpdateAvailabilityCount" classname="com.propertyservice.controller.PropertyControllerTest" time="0.029" displayname="testUpdateAvailabilityCount()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testUpdateAvailabilityCount()]"/>
+    <testcase name="testGetPropertyById" classname="com.propertyservice.controller.PropertyControllerTest" time="0.023" displayname="testGetPropertyById()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testGetPropertyById()]"/>
+    <testcase name="testGetTotalRoomsAvailable" classname="com.propertyservice.controller.PropertyControllerTest" time="0.058" displayname="testGetTotalRoomsAvailable()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testGetTotalRoomsAvailable()]"/>
+    <testcase name="testGetRoomType" classname="com.propertyservice.controller.PropertyControllerTest" time="0.029" displayname="testGetRoomType()" uniqueid="[engine:junit-jupiter]/[class:com.propertyservice.controller.PropertyControllerTest]/[method:testGetRoomType()]"/>
+  </testsuite>
+</testrun>

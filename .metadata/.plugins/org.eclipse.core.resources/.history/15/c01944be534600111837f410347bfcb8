@@ -1,0 +1,48 @@
+package com.propertyservice.controller;
+
+
+import com.propertyservice.service.PropertyService;
+import com.propertyservice.dto.APIResponse;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.time.LocalDate;
+
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@WebMvcTest(PropertyController.class)
+public class PropertyControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private PropertyService propertyService;
+    
+    @Test
+    void testSearchProperty_success() throws Exception {
+
+        APIResponse mockResponse = new APIResponse();
+        mockResponse.setMessage("Success");
+
+        Mockito.when(propertyService.searchProperty(anyString(), any(LocalDate.class)))
+                .thenReturn(mockResponse);
+
+        mockMvc.perform(get("/api/v1/property/search-property")
+                .param("name", "Hotel")
+                .param("date", "2026-05-10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("Success"));
+    }
+    
+    
+}

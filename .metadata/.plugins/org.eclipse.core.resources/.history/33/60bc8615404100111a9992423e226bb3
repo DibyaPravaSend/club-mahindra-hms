@@ -1,0 +1,7 @@
+package com.propertyservice.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PropertyPhotosRepository extends JpaRepository<T, ID> {
+
+}

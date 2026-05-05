@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PropertyDto.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">propertyservice</a> &gt; <a href="index.source.html" class="el_package">com.propertyservice.dto</a> &gt; <span class="el_source">PropertyDto.java</span></div><h1>PropertyDto.java</h1><pre class="source lang-java linenums">package com.propertyservice.dto;
+
+import java.util.List;
+
+<span class="fc" id="L5">public class PropertyDto {</span>
+	private long id;
+	private String name;
+	private int numberOfBeds;
+	private int numberOfRooms;
+	private int numberOfBathrooms;
+	private int numberOfGuestAllowed;
+	private String city;
+	private String area;
+	private String state;
+	
+	private List&lt;RoomsDto&gt; rooms;
+	private List&lt;String&gt; imageUrls;
+
+	public long getId() {
+<span class="fc" id="L20">		return id;</span>
+	}
+	public String getName() {
+<span class="fc" id="L23">		return name;</span>
+	}
+	public int getNumberOfBeds() {
+<span class="fc" id="L26">		return numberOfBeds;</span>
+	}
+	public int getNumberOfRooms() {
+<span class="fc" id="L29">		return numberOfRooms;</span>
+	}
+	public int getNumberOfBathrooms() {
+<span class="fc" id="L32">		return numberOfBathrooms;</span>
+	}
+	public int getNumberOfGuestAllowed() {
+<span class="fc" id="L35">		return numberOfGuestAllowed;</span>
+	}
+	public String getCity() {
+<span class="fc" id="L38">		return city;</span>
+	}
+	public String getArea() {
+<span class="fc" id="L41">		return area;</span>
+	}
+	public String getState() {
+<span class="fc" id="L44">		return state;</span>
+	}
+	public List&lt;RoomsDto&gt; getRooms() {
+<span class="fc" id="L47">		return rooms;</span>
+	}
+	public void setId(long id) {
+<span class="fc" id="L50">		this.id = id;</span>
+<span class="fc" id="L51">	}</span>
+	public void setName(String name) {
+<span class="fc" id="L53">		this.name = name;</span>
+<span class="fc" id="L54">	}</span>
+	public void setNumberOfBeds(int numberOfBeds) {
+<span class="nc" id="L56">		this.numberOfBeds = numberOfBeds;</span>
+<span class="nc" id="L57">	}</span>
+	public void setNumberOfRooms(int numberOfRooms) {
+<span class="nc" id="L59">		this.numberOfRooms = numberOfRooms;</span>
+<span class="nc" id="L60">	}</span>
+	public void setNumberOfBathrooms(int numberOfBathrooms) {
+<span class="nc" id="L62">		this.numberOfBathrooms = numberOfBathrooms;</span>
+<span class="nc" id="L63">	}</span>
+	public void setNumberOfGuestAllowed(int numberOfGuestAllowed) {
+<span class="nc" id="L65">		this.numberOfGuestAllowed = numberOfGuestAllowed;</span>
+<span class="nc" id="L66">	}</span>
+	public void setCity(String city) {
+<span class="nc" id="L68">		this.city = city;</span>
+<span class="nc" id="L69">	}</span>
+	public void setArea(String area) {
+<span class="nc" id="L71">		this.area = area;</span>
+<span class="nc" id="L72">	}</span>
+	public void setState(String state) {
+<span class="nc" id="L74">		this.state = state;</span>
+<span class="nc" id="L75">	}</span>
+	public void setRooms(List&lt;RoomsDto&gt; rooms) {
+<span class="nc" id="L77">		this.rooms = rooms;</span>
+<span class="nc" id="L78">	}</span>
+	public List&lt;String&gt; getImageUrls() {
+<span class="fc" id="L80">		return imageUrls;</span>
+	}
+	public void setImageUrls(List&lt;String&gt; imageUrls) {
+<span class="nc" id="L83">		this.imageUrls = imageUrls;</span>
+<span class="nc" id="L84">	}</span>
+	
+	
+	
+	
+	
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

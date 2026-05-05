@@ -1,0 +1,15 @@
+package com.notificationservice.service;
+
+import org.springframework.kafka.annotation.KafkaListener;
+
+import com.propertyservice.constants.AppConstants;
+
+public class EmailRequestListner {
+	@KafkaListener(topics = AppConstants.TOPIC, groupId="group_customer_order")
+	public void kafakSubscriberContent(String EmailRequest) {
+		System.out.print("_____________ Msg fecthed From Kafka_________________");
+		System.out.println(EmailRequest);
+		
+	}
+
+}

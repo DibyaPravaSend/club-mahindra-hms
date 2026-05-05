@@ -1,0 +1,25 @@
+spring.application.name=propertyservice
+
+server.port=9091
+
+#DATABASE CONFIGURATION
+spring.datasource.url=jdbc:mysql://localhost:3306/propertydb
+spring.datasource.username=root
+spring.datasource.password=test
+spring.jpa.hibernate.ddl-auto=update
+
+# AWS S3 CONFIGURATION
+aws.s3.bucket-name=hms-bucket-test
+cloud.aws.region.static=ap-south-1
+cloud.aws.credentials.access-key= AKIAVO7NRRFDK7GZJQRV
+cloud.aws.credentials.secret-key= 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
+
+#KAFKA SERVER CONFIGURATION
+spring.kafka.bootstrap-servers=ec2-3-109-182-101.ap-south-1.compute.amazonaws.com:9092
+spring.kafka.consumer.group-id=notification-group
+spring.kafka.consumer.auto-offset-reset=earliest
+spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer
+spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer
+spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer
+spring.kafka.consumer.properties.spring.json.trusted.packages=*

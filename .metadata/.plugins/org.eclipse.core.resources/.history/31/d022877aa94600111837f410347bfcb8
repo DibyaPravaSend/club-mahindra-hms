@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>S3Service.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">propertyservice</a> &gt; <a href="index.source.html" class="el_package">com.propertyservice.service</a> &gt; <span class="el_source">S3Service.java</span></div><h1>S3Service.java</h1><pre class="source lang-java linenums">package com.propertyservice.service;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.amazonaws.services.s3.AmazonS3;
+import com.amazonaws.services.s3.model.ObjectMetadata;
+
+
+@Service
+<span class="fc" id="L18">public class S3Service {</span>
+
+    @Autowired
+    private AmazonS3 amazonS3;
+
+    @Value(&quot;${aws.s3.bucket-name}&quot;)
+    private String bucketName;
+
+    public List&lt;String&gt; uploadFiles(MultipartFile[] files) {
+<span class="nc" id="L27">        List&lt;String&gt; urls = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L28" title="All 2 branches missed.">        for (MultipartFile file : files) {</span>
+<span class="nc" id="L29">            String fileName = UUID.randomUUID().toString() + &quot;_&quot; + file.getOriginalFilename();</span>
+            try {
+<span class="nc" id="L31">                ObjectMetadata metadata = new ObjectMetadata();</span>
+<span class="nc" id="L32">                metadata.setContentLength(file.getSize());</span>
+<span class="nc" id="L33">                amazonS3.putObject(bucketName, fileName, file.getInputStream(), metadata);</span>
+<span class="nc" id="L34">                String url = amazonS3.getUrl(bucketName, fileName).toString();</span>
+<span class="nc" id="L35">                urls.add(url);</span>
+<span class="nc" id="L36">            } catch (IOException e) {</span>
+<span class="nc" id="L37">                throw new RuntimeException(&quot;Error uploading file to S3&quot;, e);</span>
+            }
+        }
+<span class="nc" id="L40">        return urls;</span>
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,5 @@
+package com.propertyservice.constants;
+
+public class AppConstants {
+
+}

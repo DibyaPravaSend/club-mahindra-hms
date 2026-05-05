@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="com.propertyservice.PropertyserviceApplicationTests" tests="1" started="1" failures="0" errors="0" ignored="0">
+  <testsuite name="com.propertyservice.PropertyserviceApplicationTests" time="23.971">
+    <testcase name="contextLoads" classname="com.propertyservice.PropertyserviceApplicationTests" time="0.026"/>
+  </testsuite>
+</testrun>

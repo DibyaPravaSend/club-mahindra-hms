@@ -1,0 +1,5 @@
+package com.notificationservice.config;
+
+public class KafkaConsumerConfig {
+
+}

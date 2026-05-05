@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="AmazonS3Config"/>
+			<item value="/api/v1/property/property-id"/>
+			<item value="getTotalRoomsAvailable"/>
+			<item value="ec2-13-126-46-109.ap-south-1.compute.amazonaws.com"/>
+			<item value="ec2-3-109-182-101.ap-south-1.compute.amazonaws.com"/>
+			<item value="availabilityRepository"/>
+			<item value="propertyController"/>
+			<item value="addProperty"/>
+			<item value="authorizeRequests"/>
+		</list>
+	</section>
+</section>
